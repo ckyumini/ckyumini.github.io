@@ -1,221 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kyumin Choi</title>
-  <meta name="description" content="Kyumin Choi — undergraduate student in Applied Artificial Intelligence and Mathematics at Sungkyunkwan University.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c2230;
-      --text: #2e3440;
-      --muted: #6b7280;
-      --rule: #d9dde3;
-      --accent: #2f4f6f;
-      --bg: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html { font-size: 17px; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Newsreader", "Times New Roman", Georgia, serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
-    a:hover, a:focus-visible { border-bottom-color: var(--accent); outline: none; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  <head>
+    <!-- Template adapted from Jon Barron's website: https://github.com/jonbarron/jonbarron.github.io -->
+    <meta charset="utf-8">
+    <title>Kyumin Choi</title>
+    <meta name="author" content="Kyumin Choi">
+    <meta name="description" content="Kyumin Choi — undergraduate student in Applied Artificial Intelligence and Mathematics at Sungkyunkwan University.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  </head>
 
-    .page {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 5rem;
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 4rem;
-    }
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">Kyumin Choi</h1>
+          <p>
+            I'm an undergraduate student at Sungkyunkwan University, double majoring in Applied Artificial Intelligence and Mathematics.
+            I'm currently a research intern at the BISPL Lab at KAIST, advised by Prof. Jongchul Ye, and I expect to join the lab as an integrated MS/PhD student in March 2027.
+            Before that, I was a research intern at the StatML Lab at Sungkyunkwan University, advised by Prof. Jaewoong Choi.
+          </p>
+          <p class="bio-links">
+            <a href="mailto:skku02ky1224@g.skku.edu">Email</a> &nbsp;/&nbsp;
+            <a href="https://github.com/ckyumini">GitHub</a>
+          </p>
+        </div>
+        <div class="bio-photo">
+          <a href="photo.jpg"><img src="photo.jpg" alt="Kyumin Choi" width="900" height="900"></a>
+        </div>
+      </header>
 
-    /* Left column */
-    aside { position: sticky; top: 3rem; align-self: start; }
-    .photo {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 1.25rem;
-    }
-    aside h1 {
-      font-size: 1.6rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin: 0 0 0.25rem;
-      color: var(--ink);
-    }
-    .role { color: var(--muted); margin: 0 0 1.25rem; font-size: 0.95rem; }
-    .contact { list-style: none; padding: 0; margin: 0; font-size: 0.95rem; }
-    .contact li { margin-bottom: 0.35rem; }
-
-    /* Right column */
-    main h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0 0 0.9rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    section + section { margin-top: 2.75rem; }
-    p { margin: 0 0 1rem; max-width: 66ch; }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .entry .when { color: var(--muted); font-size: 0.95rem; }
-    .entry .what strong { font-weight: 500; color: var(--ink); }
-    .entry .what .sub { display: block; color: var(--muted); font-size: 0.95rem; }
-
-    .pub { margin-bottom: 1.25rem; max-width: 66ch; }
-    .pub .title { color: var(--ink); font-weight: 500; }
-    .pub .authors strong { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-    .pub .venue { font-style: italic; }
-    .pub .links { font-size: 0.9rem; }
-    .pub .links a { margin-right: 0.75rem; }
-
-    .note { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-
-    ul.plain { padding-left: 1.1rem; margin: 0; max-width: 66ch; }
-    ul.plain li { margin-bottom: 0.35rem; }
-
-    footer {
-      grid-column: 1 / -1;
-      margin-top: 3rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 760px) {
-      .page { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.5rem; }
-      aside { position: static; }
-      .photo { width: 160px; }
-      .entry { grid-template-columns: 1fr; gap: 0.15rem; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-
-    <aside>
-      <img class="photo" src="photo.jpg" alt="Kyumin Choi">
-      <h1>Kyumin Choi</h1>
-      <p class="role">Undergraduate Student<br>Applied Artificial Intelligence and Mathematics<br>Sungkyunkwan University, Republic of Korea</p>
-      <ul class="contact">
-        <li><a href="mailto:skku02ky1224@g.skku.edu">skku02ky1224@g.skku.edu</a></li>
-        <li><a href="https://github.com/ckyumini">GitHub</a></li>
-        <!-- <li><a href="#">Google Scholar</a></li> -->
-        <!-- <li><a href="#">CV</a></li> -->
-      </ul>
-    </aside>
-
-    <main>
-      <!--
-      <section id="about">
-        <h2>About</h2>
-        <p></p>
-      </section>
-      -->
-
-      <section id="interests">
-        <h2>Research Interests</h2>
-        <ul class="plain">
-          <li><strong>Generative Models</strong> — diffusions and flows, one-step generative models</li>
-          <li><strong>Optimization</strong> — optimal transport</li>
-          <li><strong>Application</strong> — robotics</li>
-        </ul>
+      <section class="section-header">
+        <h2>Research</h2>
+        <p>
+          I'm interested in generative models (diffusions and flows, one-step generative models), optimization (optimal transport), and their application to robotics.
+        </p>
+        <p>* denotes equal contribution; &dagger; denotes corresponding author.</p>
       </section>
 
-      <section id="publications">
-        <h2>Publications &amp; Preprints</h2>
-        <p class="note">* denotes equal contribution; &dagger; denotes corresponding author.</p>
-        <div class="pub">
-          <span class="title">Reward Fine-tuning of One-step Generators via Backward Drifting</span><br>
-          <span class="authors">Jiwoo Yoon*, Hyunsoo Song*, Hoseong Hwang, Jaehoon Hahm, <strong>Kyumin Choi</strong>, Minjung Gim&dagger;, Jaewoong Choi&dagger;</span><br>
-          <span class="venue">arXiv preprint arXiv:2612.03760</span>, 2026<br>
-          <span class="links"><a href="https://arxiv.org/abs/2612.03760">arXiv</a></span>
+      <section class="papers">
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one"><img src="images/backward-drifting.jpg" alt="Reward Fine-tuning of One-step Generators via Backward Drifting" width="160" height="160"></div>
         </div>
-        <div class="pub">
-          <span class="title">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</span><br>
-          <span class="authors">Hyeonjae Kim*, Jeongsol Kim*, Sunwoo Park, Chanyu Moon, Yoojin Oh, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye&dagger;</span><br>
-          <span class="venue">arXiv preprint arXiv:2611.30534</span>, 2026<br>
-          <span class="links"><a href="https://arxiv.org/abs/2611.30534">arXiv</a></span>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2612.03760" class="papertitle">Reward Fine-tuning of One-step Generators via Backward Drifting</a>
+          <div class="paper-authors">Jiwoo Yoon*, Hyunsoo Song*, Hoseong Hwang, Jaehoon Hahm, <strong>Kyumin Choi</strong>, Minjung Gim&dagger;, Jaewoong Choi&dagger;</div>
+          <div class="paper-venue"><em>arXiv preprint arXiv:2612.03760</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2612.03760">arXiv</a></div>
         </div>
-        <div class="pub">
-          <span class="title">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</span><br>
-          <span class="authors">Yoojin Oh*, Jeongsol Kim*, Yeonwoo Seo, Jangho Park, Seonghyun Jin, Sunwoo Park, Youngmin Kim, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye</span><br>
-          <span class="venue">The Fifteenth International Conference on Learning Representations (ICLR 2027)</span><br>
-          <span class="links"><a href="https://arxiv.org/abs/2610.02832">arXiv</a></span>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one one-short"><img src="images/delayopsd.svg" alt="DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies" width="160" height="120"></div>
         </div>
-        <div class="pub">
-          <span class="title">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</span><br>
-          <span class="authors">Youngjun Jun, <strong>Kyumin Choi</strong>, Youngmin Kim, Seonghyun Jin, Sunwoo Park, Jangho Park, Jong Chul Ye</span><br>
-          <span class="venue">The Fifteenth International Conference on Learning Representations (ICLR 2027)</span><br>
-          <span class="links"><a href="https://arxiv.org/abs/2610.00317">arXiv</a></span>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2611.30534" class="papertitle">DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies</a>
+          <div class="paper-authors">Hyeonjae Kim*, Jeongsol Kim*, Sunwoo Park, Chanyu Moon, Yoojin Oh, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye&dagger;</div>
+          <div class="paper-venue"><em>arXiv preprint arXiv:2611.30534</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2611.30534">arXiv</a></div>
         </div>
-        <div class="pub">
-          <span class="title">Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies</span><br>
-          <span class="authors">Jeongsol Kim, Youngjun Jun, <strong>Kyumin Choi</strong>, Youngmin Kim, Seonghyun Jin, Sunwoo Park, Jangho Park, Kwanyoung Kim&dagger;, Jong Chul Ye&dagger;</span><br>
-          <span class="venue">The Fifteenth International Conference on Learning Representations (ICLR 2027)</span><br>
-          <span class="links"><a href="https://arxiv.org/abs/2609.34944">arXiv</a></span>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one"><img src="images/fastopd.jpg" alt="FastOPD: On-Policy Distillation for Lightweight VLA Deployment" width="160" height="160"></div>
         </div>
-        <div class="pub">
-          <span class="title">Don&rsquo;t Throw Away the Tail: Action Upcycling for Policy Acceleration</span><br>
-          <span class="authors">Taesung Kwon*, Jangho Park*, Sunwoo Park, Youngmin Kim, Seonghyun Jin, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye</span><br>
-          <span class="venue">arXiv preprint arXiv:2609.34911</span>, 2026<br>
-          <span class="links"><a href="https://arxiv.org/abs/2609.34911">arXiv</a></span>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2610.02832" class="papertitle">FastOPD: On-Policy Distillation for Lightweight VLA Deployment</a>
+          <div class="paper-authors">Yoojin Oh*, Jeongsol Kim*, Yeonwoo Seo, Jangho Park, Seonghyun Jin, Sunwoo Park, Youngmin Kim, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye</div>
+          <div class="paper-venue"><em>The Fifteenth International Conference on Learning Representations (ICLR 2027)</em></div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2610.02832">arXiv</a></div>
         </div>
-        <div class="pub">
-          <span class="title">Conditional Unbalanced Optimal Transport Maps: An Outlier-Robust Framework for Conditional Generative Modeling</span><br>
-          <span class="authors">Jiwoo Yoon*, <strong>Kyumin Choi</strong>*, Jaewoong Choi&dagger;</span><br>
-          <span class="venue">ICML 2026 Workshop on Structured Probabilistic Inference &amp; Generative Modeling</span>, 2026<br>
-          <span class="links"><a href="https://openreview.net/pdf?id=KbEbJBtavd">Paper</a><a href="https://arxiv.org/abs/2603.06972">arXiv</a></span>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one one-short"><img src="images/driftopd.jpg" alt="DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies" width="160" height="120"></div>
         </div>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2610.00317" class="papertitle">DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies</a>
+          <div class="paper-authors">Youngjun Jun, <strong>Kyumin Choi</strong>, Youngmin Kim, Seonghyun Jin, Sunwoo Park, Jangho Park, Jong Chul Ye</div>
+          <div class="paper-venue"><em>The Fifteenth International Conference on Learning Representations (ICLR 2027)</em></div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2610.00317">arXiv</a></div>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one one-short"><img src="images/agf.jpg" alt="Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies" width="160" height="120"></div>
+        </div>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2609.34944" class="papertitle">Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies</a>
+          <div class="paper-authors">Jeongsol Kim, Youngjun Jun, <strong>Kyumin Choi</strong>, Youngmin Kim, Seonghyun Jin, Sunwoo Park, Jangho Park, Kwanyoung Kim&dagger;, Jong Chul Ye&dagger;</div>
+          <div class="paper-venue"><em>The Fifteenth International Conference on Learning Representations (ICLR 2027)</em></div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2609.34944">arXiv</a></div>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one one-short"><img src="images/action-upcycling.jpg" alt="Don&rsquo;t Throw Away the Tail: Action Upcycling for Policy Acceleration" width="160" height="120"></div>
+        </div>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2609.34911" class="papertitle">Don&rsquo;t Throw Away the Tail: Action Upcycling for Policy Acceleration</a>
+          <div class="paper-authors">Taesung Kwon*, Jangho Park*, Sunwoo Park, Youngmin Kim, Seonghyun Jin, Youngjun Jun, <strong>Kyumin Choi</strong>, Jong Chul Ye</div>
+          <div class="paper-venue"><em>arXiv preprint arXiv:2609.34911</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2609.34911">arXiv</a></div>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one"><img src="images/cuotm.jpg" alt="Conditional Unbalanced Optimal Transport Maps: An Outlier-Robust Framework for Conditional Generative Modeling" width="160" height="160"></div>
+        </div>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/2603.06972" class="papertitle">Conditional Unbalanced Optimal Transport Maps: An Outlier-Robust Framework for Conditional Generative Modeling</a>
+          <div class="paper-authors">Jiwoo Yoon*, <strong>Kyumin Choi</strong>*, Jaewoong Choi&dagger;</div>
+          <div class="paper-venue"><em>ICML 2026 Workshop on Structured Probabilistic Inference &amp; Generative Modeling</em>, 2026</div>
+          <div class="paper-links"><a href="https://openreview.net/pdf?id=KbEbJBtavd">Paper</a> / <a href="https://arxiv.org/abs/2603.06972">arXiv</a></div>
+        </div>
+      </article>
       </section>
 
-      <section id="experience">
-        <h2>Research Experience</h2>
-        <div class="entry">
-          <div class="when">Mar 2027 –<br>(Expected)</div>
-          <div class="what"><strong>Integrated MS/PhD Student, BISPL Lab, KAIST</strong><span class="sub">Advisor: Prof. Jongchul Ye</span></div>
-        </div>
-        <div class="entry">
-          <div class="when">Jun 2026 – Present</div>
-          <div class="what"><strong>Research Intern, BISPL Lab, KAIST</strong><span class="sub">Advisor: Prof. Jongchul Ye</span></div>
-        </div>
-        <div class="entry">
-          <div class="when">Aug 2025 – Jun 2026</div>
-          <div class="what"><strong>Research Intern, StatML Lab, Sungkyunkwan University</strong><span class="sub">Advisor: Prof. Jaewoong Choi</span></div>
-        </div>
+      <section class="section-header">
+        <h2>Experience &amp; Education</h2>
       </section>
 
-      <section id="education">
-        <h2>Education</h2>
-        <div class="entry">
-          <div class="when">Mar 2021 – Feb 2027<br>(expected)</div>
-          <div class="what"><strong>B.S., Sungkyunkwan University</strong><span class="sub">Applied Artificial Intelligence and Mathematics (double major)</span></div>
+      <section>
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #aaba9e;">
+            <h2>Research Experience</h2>
+          </div>
         </div>
+        <div class="misc-links">
+          <div class="entry"><strong>Integrated MS/PhD Student, BISPL Lab, KAIST</strong><br>Advisor: Prof. Jongchul Ye<br><em>Mar 2027 – (Expected)</em></div>
+          <div class="entry"><strong>Research Intern, BISPL Lab, KAIST</strong><br>Advisor: Prof. Jongchul Ye<br><em>Jun 2026 – Present</em></div>
+          <div class="entry"><strong>Research Intern, StatML Lab, Sungkyunkwan University</strong><br>Advisor: Prof. Jaewoong Choi<br><em>Aug 2025 – Jun 2026</em></div>
+        </div>
+      </div>
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #c6b89e;">
+            <h2>Education</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div class="entry"><strong>B.S., Sungkyunkwan University</strong><br>Applied Artificial Intelligence and Mathematics (double major)<br><em>Mar 2021 – Feb 2027 (expected)</em></div>
+        </div>
+      </div>
       </section>
 
-      <footer>Last updated: December 2026</footer>
+      <footer class="site-footer">
+        <p>
+          Website template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's source code</a>. Last updated: December 2026.
+        </p>
+      </footer>
     </main>
-
-  </div>
-</body>
+  </body>
 </html>
