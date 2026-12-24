@@ -119,8 +119,13 @@ h2 {
 .paper,
 .misc-row {
   display: grid;
-  grid-template-columns: 192px minmax(0, 1fr);
+  grid-template-columns: 252px minmax(0, 1fr);
   align-items: center;
+}
+
+.paper.no-figure {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 8px;
 }
 
 .paper-media,
@@ -162,20 +167,15 @@ h2 {
 }
 
 .one {
-  width: 160px;
-  height: 160px;
-  position: relative;
-}
-
-.one-short {
-  height: 120px;
+  display: block;
 }
 
 .one img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 165px;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .entry + .entry {
@@ -240,15 +240,6 @@ h2 {
   .paper-info,
   .misc-links {
     padding: 10px 12px 10px 6px;
-  }
-
-  .one {
-    width: 104px;
-    height: 104px;
-  }
-
-  .one-short {
-    height: 78px;
   }
 
   .colored-box {
