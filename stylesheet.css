@@ -87,8 +87,22 @@ h2 {
 }
 
 .bio-links {
-  text-align: center;
-  color: var(--text-muted);
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.bio-links a {
+  color: var(--text);
+}
+
+.bio-links a:focus,
+.bio-links a:hover {
+  color: var(--accent-hover);
+}
+
+.bio-links svg {
+  display: block;
 }
 
 .section-header {
